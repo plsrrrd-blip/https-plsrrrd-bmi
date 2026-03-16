@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Калькулятор ИМТ</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+width:300px;
+text-align:center;
+}
+
+input{
+width:90%;
+padding:8px;
+margin:5px;
+font-size:16px;
+}
+
+button{
+margin-top:10px;
+padding:10px;
+width:100%;
+font-size:16px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#45a049;
+}
+
+.result{
+margin-top:15px;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Калькулятор ИМТ</h1>
+
+<p>Введите рост (см)</p>
+<input id="height" type="number">
+
+<p>Введите вес (кг)</p>
+<input id="weight" type="number">
+
+<button onclick="calculateBMI()">Рассчитать</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function calculateBMI(){
+
+let height = document.getElementById("height").value;
+let weight = document.getElementById("weight").value;
+
+if(height=="" || weight==""){
+document.getElementById("result").innerHTML="Введите рост и вес";
+return;
+}
+
+height = height/100;
+
+let bmi = weight/(height*height);
+
+let category="";
+
+if(bmi<18.5){
+category="Недостаточный вес";
+}
+else if(bmi<25){
+category="Нормальный вес";
+}
+else if(bmi<30){
+category="Избыточный вес";
+}
+else{
+category="Ожирение";
+}
+
+let minWeight = 18.5*height*height;
+let maxWeight = 24.9*height*height;
+
+let resultText =
+"Ваш ИМТ: "+bmi.toFixed(1)+"<br>"+
+"Категория: "+category+"<br>"+
+"Нормальный вес для вашего роста:<br>"+
+minWeight.toFixed(1)+" — "+maxWeight.toFixed(1)+" кг";
+
+document.getElementById("result").innerHTML=resultText;
+
+}
+
+</script>
+
+</body>
+
+</html>
